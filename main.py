@@ -25,22 +25,8 @@ def main():
     # Print banner
     print(render('ZYLYTY ETL', colors=['cyan', 'magenta'], align='center', font='3d'))
     
-    # Check environment variables
-    print("\n" + "="*60)
-    print("ENVIRONMENT CONFIGURATION")
-    print("="*60)
-    
-    # For local testing, use hardcoded values if env vars not set
-    if not ADMIN_API_KEY or not API_BASE_URL:
-        print("⚠️  Environment variables not set. Using local testing values...\n")
-        api_key = "yJZZnIvc7DsckpzGfbNpTYcmLZZxjmlF1cz7BGMLddREcf4U6yc1LT1XiHJpCcQweHpMj3c"
-        base_url = "https://public.zylyty.com/31964"
-    else:
-        api_key = ADMIN_API_KEY
-        base_url = API_BASE_URL
-    
-    print(f"API Base URL: {base_url}")
-    print(f"API Key: {'*' * 20}{api_key[-10:] if api_key else 'Not Set'}")
+    api_key = ADMIN_API_KEY
+    base_url = API_BASE_URL
     
     # Database configuration
     db_config = {
@@ -119,4 +105,5 @@ def main():
 
 
 if __name__ == "__main__":
+
     main()
